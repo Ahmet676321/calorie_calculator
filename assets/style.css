@@ -1,0 +1,200 @@
+/* =========================================================
+   🥗 Kalori Takip - Streamlit Yeni Selector Uyumlu Tema
+   ZORUNLU: !important ile override
+   ========================================================= */
+
+/* Ana içerik arka planı */
+[data-testid="stAppViewContainer"] {
+  background-color: #F9FBF9 !important;
+}
+
+/* Genel font ve metin */
+html, body, [data-testid="stAppViewContainer"] {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif !important;
+  color: #1B1B1B !important;
+}
+
+/* =========================================================
+   SORUN 1 - Sidebar renkleri (yeni selector'lar)
+   ========================================================= */
+
+[data-testid="stSidebar"] {
+  background-color: #E8F5E9 !important; /* DÜZELTME: Sidebar arka plan */
+}
+
+[data-testid="stSidebar"] * {
+  color: #2E7D32 !important; /* DÜZELTME: Sidebar içindeki tüm yazılar */
+}
+
+/* Navigasyon linkleri */
+[data-testid="stSidebarNav"] a {
+  color: #2E7D32 !important;         /* DÜZELTME */
+  font-weight: 500 !important;      /* DÜZELTME */
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+  text-decoration: none !important;
+}
+
+/* Aktif link */
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background-color: #C8E6C9 !important; /* DÜZELTME */
+  color: #1B5E20 !important;            /* DÜZELTME */
+  font-weight: 700 !important;          /* DÜZELTME */
+  border-radius: 8px !important;        /* DÜZELTME */
+}
+
+/* =========================================================
+   Butonlar (yeni selector)
+   ========================================================= */
+[data-testid="stButton"] button {
+  background-color: #24962a !important; /* DÜZELTME */
+  color: white !important;              /* DÜZELTME */
+  border-radius: 8px !important;        /* DÜZELTME */
+  border: none !important;              /* DÜZELTME */
+  transition: 0.2s !important;          /* DÜZELTME */
+  box-shadow: 0 6px 16px rgba(27, 27, 27, 0.08) !important;
+}
+
+[data-testid="stButton"] button:hover {
+  background-color: #1B5E20 !important; /* DÜZELTME */
+  transform: translateY(-1px) !important;
+}
+
+/* =========================================================
+   Input alanları (override)
+   ========================================================= */
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stDateInput"] input {
+  border: 1px solid #A5D6A7 !important;
+  border-radius: 10px !important;
+  transition: 0.2s !important;
+  color: #1B1B1B !important;
+  background-color: #FFFFFF !important;
+}
+
+[data-testid="stTextInput"] input:focus,
+[data-testid="stNumberInput"] input:focus,
+[data-testid="stDateInput"] input:focus {
+  outline: none !important;
+  border-color: #2E7D32 !important;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12) !important;
+}
+
+/* =========================================================
+   Metrik kartları (Streamlit dom değişebilir ama metrik testid genelde stabil)
+   ========================================================= */
+[data-testid="stMetric"] {
+  background: #FFFFFF !important;
+  border-left: 4px solid #2E7D32 !important;
+  padding: 16px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 18px rgba(27, 27, 27, 0.07) !important;
+  transition: transform 0.2s !important;
+}
+
+[data-testid="stMetric"]:hover {
+  transform: translateY(-2px) !important;
+}
+
+[data-testid="stMetricValue"] {
+  color: #1B5E20 !important;
+  font-weight: 800 !important;
+}
+
+/* =========================================================
+   Uzun yazılar/kartlar bozulmasın (ellipsis)
+   ========================================================= */
+.kalori-card .food-title {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+/* Scrollbar (WebKit) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #E8F5E9 !important; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: #66BB6A !important; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #2E7D32 !important; }
+
+/* Mobil */
+@media (max-width: 768px) {
+  [data-testid="stButton"] button {
+    width: 100% !important;
+  }
+  html, body {
+    font-size: 15px !important;
+  }
+}
+/* =========================================================
+   OKUNAKLILIK PATCH (sadece yazı renkleri)
+   - Proje yapısını bozmaz, sadece metin contrast artırır
+   - Yeni Streamlit selector'ları ile uyumlu
+   ========================================================= */
+
+/* Genel metin rengi: daha koyu ve okunaklı */
+[data-testid="stAppViewContainer"] * {
+  color: #1B1B1B !important; /* DÜZELTME: ana metin kontrastı */
+}
+
+/* Başlıklar: daha koyu yeşil */
+h1, h2, h3, h4, h5, h6,
+[data-testid="stHeader"] * {
+  color: #1B5E20 !important; /* DÜZELTME: başlık okunaklılığı */
+}
+
+/* Yardımcı metinler (caption/secondary text) biraz daha koyu */
+small,
+[data-testid="stCaptionContainer"],
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+  color: rgba(27, 27, 27, 0.92) !important; /* DÜZELTME */
+}
+
+/* Input label yazıları (TextInput/NumberInput/Select vs.) */
+label,
+[data-testid="stWidgetLabel"] * {
+  color: #1B1B1B !important; /* DÜZELTME: form label okunaklı */
+  font-weight: 600 !important;
+}
+
+/* Placeholder daha açık ama okunur */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(27, 27, 27, 0.55) !important; /* DÜZELTME: placeholder okunaklı */
+}
+
+/* Sidebar: genel yazılar biraz daha koyu (yeşil ton korunur) */
+[data-testid="stSidebar"] * {
+  color: #1B5E20 !important; /* DÜZELTME: sidebar yazı kontrastı */
+}
+
+/* Sidebar nav linkleri: normal + hover okunaklı */
+[data-testid="stSidebarNav"] a {
+  color: #1B5E20 !important; /* DÜZELTME */
+  font-weight: 600 !important;
+}
+[data-testid="stSidebarNav"] a:hover {
+  color: #0F3D12 !important; /* DÜZELTME: hover'da daha koyu */
+}
+
+/* Aktif link yazısı zaten koyu, biraz daha belirgin */
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  color: #0F3D12 !important; /* DÜZELTME */
+}
+
+/* Info/Warning/Error kutularında metin okunaklılığı */
+[data-testid="stAlert"] * {
+  color: #1B1B1B !important; /* DÜZELTME */
+}
+
+/* Metric label + value okunaklı */
+[data-testid="stMetricLabel"] * {
+  color: rgba(27, 27, 27, 0.85) !important; /* DÜZELTME */
+}
+[data-testid="stMetricValue"] {
+  color: #1B5E20 !important; /* DÜZELTME */
+  font-weight: 900 !important;
+}
+

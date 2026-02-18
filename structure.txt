@@ -1,0 +1,30 @@
+kalori-takip/
+│
+├── app.py                  # Ana giriş noktası, sayfa yönlendirmesi
+│
+├── pages/
+│   ├── 1_gunluk_takip.py   # Öğün ekleme, günlük özet
+│   ├── 2_yemek_ara.py      # Besin veritabanı arama
+│   └── 3_raporlar.py       # Grafikler, haftalık/aylık analiz
+│
+├── data/
+│   ├── foods.db            # SQLite - besin veritabanı (statik)
+│   └── logs.db             # SQLite - kullanıcının öğün kayıtları
+│
+├── services/
+│   ├── food_service.py     # Yemek arama, filtreleme fonksiyonları
+│   ├── log_service.py      # Öğün ekleme/silme/güncelleme
+│   └── report_service.py   # Grafik ve istatistik hesaplamaları
+│
+├── components/
+│   ├── food_card.py        # Tekrar kullanılabilir UI bileşenleri
+│   └── meal_table.py       # Öğün listesi tablosu
+│
+├── utils/
+│   ├── db.py               # SQLite bağlantı yönetimi
+│   └── helpers.py          # Genel yardımcı fonksiyonlar
+│
+├── assets/
+│   └── style.css           # Özel stil varsa
+│
+└── requirements.txt
